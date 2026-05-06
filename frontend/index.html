@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataMind AI — Autonomous Data Analyst</title>
+  <meta name="description" content="AI-powered autonomous data analyst using DeepSeek-V3.2. Upload datasets, run analysis, get insights automatically." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" stroke="url(#g1)" stroke-width="2"/>
+            <path d="M8 14 Q14 6 20 14 Q14 22 8 14Z" fill="url(#g2)" opacity="0.8"/>
+            <circle cx="14" cy="14" r="3" fill="white"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">DataMind<span class="logo-ai">AI</span></span>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-tab="analyst" id="nav-analyst">Analyst</button>
+        <button class="nav-btn" data-tab="charts" id="nav-charts">Charts</button>
+        <button class="nav-btn" data-tab="settings" id="nav-settings">Settings</button>
+      </nav>
+      <div class="header-status">
+        <div class="status-dot" id="status-dot"></div>
+        <span class="status-text" id="status-text">Connecting...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App -->
+  <main class="app-container">
+
+    <!-- ── TAB: ANALYST ─────────────────────────────── -->
+    <section class="tab-panel active" id="tab-analyst">
+      <div class="panel-grid">
+
+        <!-- Left Panel: Upload + Config -->
+        <aside class="left-panel">
+          <div class="card upload-card">
+            <div class="card-header">
+              <span class="card-icon">📂</span>
+              <h2 class="card-title">Dataset</h2>
+            </div>
+            <div class="upload-zone" id="upload-zone">
+              <div class="upload-icon">🗂️</div>
+              <p class="upload-label">Drop file here or click to browse</p>
+              <p class="upload-hint">CSV · Excel · JSON · Parquet</p>
+              <input type="file" id="file-input" accept=".csv,.xlsx,.xls,.json,.parquet" hidden />
+            </div>
+            <div class="dataset-info" id="dataset-info" style="display:none">
+              <div class="file-badge">
+                <span class="file-icon">📄</span>
+                <div>
+                  <span class="file-name" id="file-name"></span>
+                  <span class="file-size" id="file-size"></span>
+                </div>
+                <button class="remove-btn" id="remove-file" title="Remove file">✕</button>
+              </div>
+              <div class="dataset-meta" id="dataset-meta"></div>
+            </div>
+          </div>
+
+          <!-- Sample Queries -->
+          <div class="card queries-card">
+            <div class="card-header">
+              <span class="card-icon">💡</span>
+              <h2 class="card-title">Quick Prompts</h2>
+            </div>
+            <div class="queries-list" id="queries-list">
+              <div class="query-chip loading-shimmer"></div>
+              <div class="query-chip loading-shimmer"></div>
+              <div class="query-chip loading-shimmer"></div>
+            </div>
+          </div>
+
+          <!-- Model Config -->
+          <div class="card model-card">
+            <div class="card-header">
+              <span class="card-icon">🤖</span>
+              <h2 class="card-title">Model</h2>
+              <div class="toggle-group">
+                <span class="toggle-label">Local</span>
+                <label class="toggle" id="local-toggle-wrap">
+                  <input type="checkbox" id="use-local-toggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="model-selector" id="model-selector">
+              <select id="model-select" class="select-field">
+                <option value="deepseek-chat">DeepSeek-V3.2 (Cloud)</option>
+                <option value="deepseek-reasoner">DeepSeek-R1 (Cloud)</option>
+              </select>
+            </div>
+            <div class="api-key-field" id="api-key-field">
+              <label class="field-label">API Key</label>
+              <input type="password" id="api-key" class="input-field" placeholder="sk-..." />
+            </div>
+            <div class="local-url-field" id="local-url-field" style="display:none">
+              <label class="field-label">Ollama URL</label>
+              <input type="text" id="local-url" class="input-field" value="http://localhost:11434/v1" />
+            </div>
+            <div class="temp-field">
+              <label class="field-label">Temperature: <span id="temp-val">0.1</span></label>
+              <input type="range" id="temperature" min="0" max="1" step="0.05" value="0.1" class="range-input" />
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center Panel: Chat -->
+        <div class="center-panel">
+          <div class="chat-container" id="chat-container">
+            <!-- Welcome State -->
+            <div class="welcome-state" id="welcome-state">
+              <div class="welcome-logo">
+                <div class="pulse-ring"></div>
+                <div class="welcome-icon">🧠</div>
+              </div>
+              <h1 class="welcome-title">Autonomous Data Analyst</h1>
+              <p class="welcome-subtitle">Powered by <span class="highlight">DeepSeek-V3.2</span></p>
+              <p class="welcome-desc">Upload a dataset and ask anything — I'll analyze, visualize, and explain the patterns in your data automatically.</p>
+              <div class="feature-pills">
+                <span class="pill">📊 Auto-Visualization</span>
+                <span class="pill">🔍 Pattern Detection</span>
+                <span class="pill">🐍 Code Execution</span>
+                <span class="pill">💡 Insights</span>
+              </div>
+            </div>
+            <!-- Messages will appear here -->
+            <div class="messages" id="messages"></div>
+          </div>
+
+          <!-- Input Bar -->
+          <div class="input-bar">
+            <div class="input-wrapper">
+              <textarea
+                id="query-input"
+                class="query-textarea"
+                placeholder="Ask anything about your data... (Shift+Enter for new line)"
+                rows="1"
+              ></textarea>
+              <button class="send-btn" id="send-btn" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+            <div class="input-meta">
+              <span id="session-id-display" class="session-info"></span>
+              <span class="input-hint">Press Enter to send · Shift+Enter for newline</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── TAB: CHARTS ─────────────────────────────── -->
+    <section class="tab-panel" id="tab-charts">
+      <div class="charts-page">
+        <div class="charts-header">
+          <h2 class="page-title">Generated Charts</h2>
+          <button class="icon-btn" id="clear-charts-btn">🗑 Clear All</button>
+        </div>
+        <div class="charts-grid" id="charts-grid">
+          <div class="empty-charts">
+            <div class="empty-icon">📈</div>
+            <p>No charts yet. Run an analysis to generate visualizations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TAB: SETTINGS ──────────────────────────── -->
+    <section class="tab-panel" id="tab-settings">
+      <div class="settings-page">
+        <h2 class="page-title">Settings</h2>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3 class="settings-section-title">🔌 Backend Connection</h3>
+            <label class="field-label">API Base URL</label>
+            <input type="text" id="backend-url" class="input-field" value="http://localhost:8000" />
+            <button class="btn btn-primary" id="test-backend-btn">Test Connection</button>
+            <div class="connection-result" id="connection-result"></div>
+          </div>
+          <div class="settings-card">
+            <h3 class="settings-section-title">📚 About</h3>
+            <p class="about-text">DataMind AI is an autonomous data analyst powered by DeepSeek-V3.2. Built with LangGraph + FastAPI + Vanilla JS.</p>
+            <div class="tech-stack">
+              <span class="tech-badge">DeepSeek-V3.2</span>
+              <span class="tech-badge">LangGraph</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">Pandas</span>
+              <span class="tech-badge">Matplotlib</span>
+              <span class="tech-badge">Seaborn</span>
+            </div>
+            <div class="settings-card" style="margin-top:1rem;">
+              <h3 class="settings-section-title">📥 Sample Dataset</h3>
+              <p class="about-text">Download the included sample sales dataset to get started quickly.</p>
+              <a href="/uploads/sample_sales.csv" download class="btn btn-secondary" id="sample-download">⬇ Download Sample Data</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Chart Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close">✕</button>
+      <img id="lightbox-img" src="" alt="Chart" />
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

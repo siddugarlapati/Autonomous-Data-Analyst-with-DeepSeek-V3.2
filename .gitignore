@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Env
+.env
+venv/
+.venv/
+env/
+
+# Data & Outputs
+uploads/
+charts/*.png
+
+# Ignore loose CSVs but keep sample_data/
+*.csv
+*.xlsx
+!sample_data/**
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
