@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>DataMind · CSV Profiler</title><link rel="stylesheet" href="style.css"></head><body><main><p class="tag">DATAMIND / LOCAL MODE</p><h1>Understand a dataset</h1><p>Analyze small CSVs with fixed, inspectable statistics. No generated code, model calls or saved datasets. Start with the synthetic example.</p><form id="form"><label for="source">CSV text (up to 1,000 rows, 128 KiB request)</label><textarea id="source" rows="8" maxlength="100000" required>region,sales,units
+North,120,4
+South,80,2
+North,100,3
+West,,5</textarea><button>Profile CSV</button></form><p id="status" role="status"></p><section id="result" aria-label="Results"></section><p>Numeric statistics require every nonblank cell in a column to be a finite number within ±1 trillion. Missing values are counted separately.</p></main><script type="module" src="ui.mjs"></script></body></html>
